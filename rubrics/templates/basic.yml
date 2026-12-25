@@ -1,0 +1,36 @@
+# 範本：交一個整理好的 repo
+id: hw1
+title: 作業：交一個整理好的 repo
+deadline:
+  due: "2027-03-15 23:59"
+  timezone: Asia/Taipei
+  grace_minutes: 0
+rules:
+  - id: readme
+    title: README 有執行方式
+    title_en: README explains how to run the project
+    points: 30
+    check: { type: file_contains, path: README.md, pattern: "^#+ .*(執行|安裝|使用)" }
+    feedback: README 要有一個標題說明怎麼執行，例如「## 執行方式」。
+    feedback_en: Please add a heading to the README that explains how to run the project.
+  - id: ignore
+    title: 忽略 node_modules
+    title_en: node_modules is ignored
+    points: 20
+    check: { type: file_contains, path: .gitignore, pattern: "^/?node_modules/?\\s*$" }
+    feedback: 請在 .gitignore 加一行 node_modules/，套件不要放進 repo。
+    feedback_en: Please add a line node_modules/ to .gitignore.
+  - id: commits
+    title: 至少 4 個 commit
+    title_en: At least 4 commits
+    points: 30
+    check: { type: commits, min: 4 }
+    feedback: 請把工作拆成幾個小步驟提交，至少 4 個 commit，合併紀錄不算。
+    feedback_en: Please split the work into small steps, with at least 4 commits. Merge commits are not counted.
+  - id: ontime
+    title: 準時繳交
+    title_en: Submitted on time
+    points: 20
+    check: { type: deadline }
+    feedback: 截止時間之後的 commit 會算遲交。
+    feedback_en: Commits made after the deadline are counted as late.

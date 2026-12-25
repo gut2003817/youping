@@ -1,0 +1,61 @@
+# 作業一的評分標準。只管作業一，改這裡不會動到其他作業。
+id: a1
+title: 作業一：第一次自動化
+title_en: "Assignment 1: First automation"
+total: 100
+deadline:
+  due: "2026-10-08 23:59"
+  timezone: Asia/Taipei
+  grace_minutes: 0
+rules:
+  - id: readme
+    title: 有 README
+    title_en: README exists
+    points: 10
+    description: 根目錄要有 README.md，大小寫要一致
+    check: { type: file_exists, path: README.md }
+    feedback: 請在根目錄放 README.md，檔名大小寫要一致。
+    feedback_en: Please put README.md in the root folder, with exactly this letter case.
+  - id: ignore
+    title: 忽略 node_modules
+    title_en: node_modules is ignored
+    points: 10
+    check: { type: file_contains, path: .gitignore, pattern: "^(\\*\\*/|/)?node_modules(/\\*{0,2})?\\s*$" }
+    feedback: 請在 .gitignore 加一行 node_modules/，套件不要放進 repo。
+    feedback_en: Please add a line node_modules/ to .gitignore.
+  - id: ci
+    title: push 時自動測試
+    title_en: Tests run on push
+    points: 20
+    description: 同一份 workflow 要由 push 觸發，並且真的執行測試
+    check: { type: workflow, on: push, run: "\\bnpm (run )?test\\b" }
+    feedback: workflow 要在 push 時觸發，而且要有一個步驟執行 npm test。
+    feedback_en: The workflow should be triggered by push and have a step that runs npm test.
+  - id: commits
+    title: 至少 4 個 commit
+    title_en: At least 4 commits
+    points: 20
+    check: { type: commits, min: 4 }
+    feedback: 請把工作拆成幾個小步驟提交，至少 4 個 commit，合併紀錄不算。
+    feedback_en: Please split the work into small steps, with at least 4 commits. Merge commits are not counted.
+  - id: branch
+    title: 有功能分支
+    title_en: Has a feature branch
+    points: 10
+    check: { type: branch, name: "feature/*" }
+    feedback: 請用 feature/ 開頭的分支開發，並保留分支方便批改。
+    feedback_en: Please work on a branch that starts with feature/ and keep it for grading.
+  - id: merge
+    title: 用 merge commit 合併
+    title_en: Merged with a merge commit
+    points: 20
+    check: { type: merge, method: merge }
+    feedback: 這次要練 merge commit。合併時選 Create a merge commit，或在本機用 git merge --no-ff。
+    feedback_en: This time we practice merge commits. Please choose Create a merge commit, or use git merge --no-ff.
+  - id: ontime
+    title: 準時繳交
+    title_en: Submitted on time
+    points: 10
+    check: { type: deadline }
+    feedback: 有 commit 晚於截止時間。
+    feedback_en: Some commits were made after the deadline.

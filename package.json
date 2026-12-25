@@ -1,0 +1,22 @@
+{
+  "name": "youping",
+  "version": "0.1.0",
+  "description": "有憑：每一分都附證據的 Git 作業批改工具",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "youping": "src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node scripts/build-demo.js",
+    "measure": "node scripts/measure.js"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
+  }
+}

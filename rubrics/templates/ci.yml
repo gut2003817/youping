@@ -1,0 +1,36 @@
+# 範本：push 之後自動測試
+id: hw2
+title: 作業：push 之後自動測試
+deadline:
+  due: "2027-04-12 23:59"
+  timezone: Asia/Taipei
+  grace_minutes: 0
+rules:
+  - id: ci
+    title: push 時自動測試
+    title_en: Tests run on push
+    points: 40
+    check: { type: workflow, on: push, uses: actions/checkout, run: "\\bnpm (run )?test\\b" }
+    feedback: workflow 要在 push 時觸發，取出程式碼後執行 npm test。
+    feedback_en: The workflow should be triggered by push, check out the code and run npm test.
+  - id: tests
+    title: 有測試檔
+    title_en: There is a test file
+    points: 20
+    check: { type: file_exists, path: "**/*.test.js" }
+    feedback: 請至少寫一個測試，檔名用 .test.js 結尾。
+    feedback_en: Please write at least one test. The file name should end with .test.js.
+  - id: branch
+    title: 用功能分支開發
+    title_en: Work is done on a feature branch
+    points: 20
+    check: { type: branch, name: "feature/*" }
+    feedback: 請用 feature/ 開頭的分支開發，並保留分支方便批改。
+    feedback_en: Please work on a branch that starts with feature/ and keep the branch for grading.
+  - id: ontime
+    title: 準時繳交
+    title_en: Submitted on time
+    points: 20
+    check: { type: deadline }
+    feedback: 截止時間之後的 commit 會算遲交。
+    feedback_en: Commits made after the deadline are counted as late.

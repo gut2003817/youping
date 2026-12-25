@@ -1,0 +1,70 @@
+# 作業二的評分標準。只管作業二。
+id: a2
+title: 作業二：用 PR 協作
+title_en: "Assignment 2: Working with pull requests"
+total: 100
+deadline:
+  due: "2026-11-12 23:59"
+  timezone: Asia/Taipei
+  grace_minutes: 30
+rules:
+  - id: readme
+    title: README 有執行方式
+    title_en: README explains how to run the project
+    points: 10
+    check:
+      type: all
+      checks:
+        - { type: file_exists, path: README.md }
+        - { type: file_contains, path: README.md, pattern: "^#+ .*(執行|安裝|使用)" }
+    feedback: README 要有一個標題說明怎麼執行，例如「## 執行方式」。
+    feedback_en: Please add a heading to the README that explains how to run the project.
+  - id: ci
+    title: PR 會自動測試
+    title_en: Tests run on pull requests
+    points: 25
+    check: { type: workflow, on: [pull_request], uses: actions/checkout, run: "\\bnpm (run )?test\\b" }
+    feedback: workflow 要在 pull_request 時觸發，取出程式碼後執行 npm test。
+    feedback_en: The workflow should be triggered by pull_request, check out the code and run npm test.
+  - id: commits
+    title: 至少 5 個 commit
+    title_en: At least 5 commits
+    points: 10
+    check: { type: commits, min: 5 }
+    feedback: 請把工作拆小，至少 5 個 commit。
+    feedback_en: Please split the work into smaller steps, with at least 5 commits.
+  - id: authors
+    title: 有同學一起貢獻
+    title_en: A classmate contributed
+    points: 10
+    check: { type: authors, min: 2 }
+    feedback: 請邀一位同學送一個修改進來，歷史裡要看得到兩位作者。
+    feedback_en: Please invite a classmate to contribute a change. The history should show two authors.
+  - id: pr
+    title: 開過兩個 PR
+    title_en: Two pull requests
+    points: 15
+    check: { type: pull_request, min: 2 }
+    feedback: 至少開兩個 Pull Request，不要直接推到 main。
+    feedback_en: Please open at least two pull requests instead of pushing to main.
+  - id: squash
+    title: 一次 squash 合併
+    title_en: One squash merge
+    points: 10
+    check: { type: merge, method: squash }
+    feedback: 其中一個 PR 合併時請選 Squash and merge。
+    feedback_en: Please choose Squash and merge for one of the pull requests.
+  - id: rebase
+    title: 一次 rebase 合併
+    title_en: One rebase merge
+    points: 10
+    check: { type: merge, method: rebase }
+    feedback: 其中一個 PR 合併時請選 Rebase and merge。
+    feedback_en: Please choose Rebase and merge for one of the pull requests.
+  - id: ontime
+    title: 準時繳交
+    title_en: Submitted on time
+    points: 10
+    check: { type: deadline }
+    feedback: 有 commit 晚於截止時間加上 30 分鐘寬限。
+    feedback_en: Some commits were made after the deadline and the 30-minute grace period.

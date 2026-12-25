@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--POLICY-->
+<title>有憑：Git 作業批改</title>
+<style><!--STYLE--></style>
+</head>
+<body>
+<header class="top wrap">
+  <div>
+    <h1>有憑<svg viewBox="0 0 120 12" aria-hidden="true"><path d="M3 8C24 3 40 4 58 6s38 2 59-3"/></svg></h1>
+    <p>每一分都附證據。機器先看，紅圈留給你。</p>
+  </div>
+  <nav class="seg" id="nav" aria-label="功能"></nav>
+</header>
+<main class="wrap">
+  <div id="start"></div>
+  <div class="status" id="context">
+    <div><p id="summary" role="status"></p><p id="lock"></p></div>
+    <div class="seg" id="tabs" role="group" aria-label="選擇作業"></div>
+  </div>
+
+  <section id="view-grade" aria-label="批改">
+    <div class="tools">
+      <div class="seg" id="filters" role="group" aria-label="篩選學生"></div>
+      <label class="find"><span>找學生</span><input id="search" type="search" placeholder="姓名或學號" autocomplete="off"></label>
+      <label class="find"><span>只看哪一題</span><select id="ruleFilter"></select></label>
+    </div>
+    <div class="desk">
+      <div class="book"><table id="table"></table><p id="empty" class="empty" hidden>沒有符合的學生。<button type="button" id="clear">清除篩選</button></p>
+        <p class="legend" id="legend"></p></div>
+      <div id="side"><section id="detail" aria-label="證據與評分" tabindex="-1"></section></div>
+    </div>
+    <section class="out" id="decisions" aria-labelledby="decisionsTitle"></section>
+  </section>
+  <section id="view-overview" aria-label="全班概況" hidden></section>
+  <section id="view-reply" aria-label="回信草稿" hidden></section>
+  <section id="view-sheet" aria-label="貼到試算表" hidden></section>
+  <section id="view-rubric" aria-label="寫規準" hidden></section>
+</main>
+<noscript><p class="wrap">這一頁需要 JavaScript 才能顯示。</p></noscript>
+<script type="application/json" id="data"><!--DATA--></script>
+<script><!--SCRIPT--></script>
+</body>
+</html>

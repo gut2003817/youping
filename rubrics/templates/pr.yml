@@ -1,0 +1,43 @@
+# 範本：兩人用 PR 協作
+id: hw3
+title: 作業：兩人用 PR 協作
+deadline:
+  due: "2027-05-10 23:59"
+  timezone: Asia/Taipei
+  grace_minutes: 30
+rules:
+  - id: pr
+    title: 開過兩個 PR
+    title_en: Two pull requests
+    points: 25
+    check: { type: pull_request, min: 2 }
+    feedback: 至少開兩個 Pull Request，不要直接推到 main。
+    feedback_en: Please open at least two pull requests instead of pushing to main.
+  - id: ci
+    title: PR 會自動測試
+    title_en: Tests run on pull requests
+    points: 25
+    check: { type: workflow, on: pull_request, run: "\\bnpm (run )?test\\b" }
+    feedback: workflow 要在 pull_request 時觸發，並執行 npm test。
+    feedback_en: The workflow should be triggered by pull_request and run npm test.
+  - id: authors
+    title: 兩個人都有貢獻
+    title_en: Both members contributed
+    points: 20
+    check: { type: authors, min: 2 }
+    feedback: 歷史裡要看得到兩位作者，請各自用自己的帳號提交。
+    feedback_en: The history should show two authors. Please commit with your own accounts.
+  - id: squash
+    title: 一次 squash 合併
+    title_en: One squash merge
+    points: 15
+    check: { type: merge, method: squash }
+    feedback: 其中一個 PR 合併時請選 Squash and merge。
+    feedback_en: Please choose Squash and merge for one of the pull requests.
+  - id: ontime
+    title: 準時繳交
+    title_en: Submitted on time
+    points: 15
+    check: { type: deadline }
+    feedback: 截止時間加上 30 分鐘寬限之後的 commit 會算遲交。
+    feedback_en: Commits made after the deadline and the 30-minute grace period are counted as late.
